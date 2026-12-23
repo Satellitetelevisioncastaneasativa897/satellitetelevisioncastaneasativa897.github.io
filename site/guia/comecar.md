@@ -9,9 +9,10 @@ assim por diante. Você instala só o que usa. Todas seguem o mesmo desenho, ent
 primeira as outras ficam óbvias.
 
 ::: warning Pré-lançamento
-`@capibr/core` e `@capibr/cpf` (e as versões PHP `capibr/core` e `capibr/cpf`) já estão prontos
-no [repositório br](https://github.com/capibr/br), com 100% de cobertura e teste de mutação, mas
-a primeira versão ainda não foi publicada no npm nem no Packagist. Os comandos abaixo passam a
+`@capibr/core`, [`cpf`](/bibliotecas/cpf), [`cnpj`](/bibliotecas/cnpj), [`ie`](/bibliotecas/ie)
+e [`pix`](/bibliotecas/pix) (e as versões PHP `capibr/<nome>`) já estão prontos no
+[repositório br](https://github.com/capibr/br), com 100% de cobertura e teste de mutação, mas a
+primeira versão ainda não foi publicada no npm nem no Packagist. Os comandos abaixo passam a
 funcionar quando ela sair. Precisa validar documentos hoje? Use a
 [`@safeaccess/identum`](https://capibr.github.io/safeaccess-identum/), que já está publicada e
 vai migrar para o Capibr.

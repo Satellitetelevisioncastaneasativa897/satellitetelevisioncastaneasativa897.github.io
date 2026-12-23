@@ -94,6 +94,9 @@ export default defineConfig({
                 // vendor/capibr), so the site shows what the packages return.
                 '@capibr/core': vendor('core/src/index.ts'),
                 '@capibr/cpf': vendor('cpf/src/index.ts'),
+                '@capibr/cnpj': vendor('cnpj/src/index.ts'),
+                '@capibr/pix': vendor('pix/src/index.ts'),
+                '@capibr/ie': vendor('ie/src/index.ts'),
             },
         },
     },
@@ -173,6 +176,9 @@ function sidebar() {
                 { text: 'Catálogo', link: '/bibliotecas/' },
                 { text: 'core', link: '/bibliotecas/core' },
                 { text: 'cpf', link: '/bibliotecas/cpf' },
+                { text: 'cnpj', link: '/bibliotecas/cnpj' },
+                { text: 'ie', link: '/bibliotecas/ie' },
+                { text: 'pix', link: '/bibliotecas/pix' },
             ],
         },
         {

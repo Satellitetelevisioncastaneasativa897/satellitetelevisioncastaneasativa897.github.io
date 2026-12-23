@@ -14,13 +14,23 @@ const siteUrl = 'https://capibr.github.io';
 // tools page are interactive, so they are left out.
 const sections = [
     ['Guia', ['guia/comecar.md']],
-    ['Bibliotecas', ['bibliotecas/index.md', 'bibliotecas/core.md', 'bibliotecas/cpf.md']],
+    [
+        'Bibliotecas',
+        [
+            'bibliotecas/index.md',
+            'bibliotecas/core.md',
+            'bibliotecas/cpf.md',
+            'bibliotecas/cnpj.md',
+            'bibliotecas/ie.md',
+            'bibliotecas/pix.md',
+        ],
+    ],
     ['Projeto', ['spec.md', 'sobre.md']],
 ];
 const skipped = new Set(['index.md', 'ferramentas/index.md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, CEP e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core e @capibr/cpf em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, CEP e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados) e @capibr/pix em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -110,9 +120,9 @@ for (const [section, files] of sections) {
 index.push(
     '## Optional',
     '',
-    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validador e gerador de CPF no navegador',
+    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX e IE no navegador',
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
-    '- [Repositório br](https://github.com/capibr/br): os pacotes @capibr/core e @capibr/cpf em TypeScript e PHP',
+    '- [Repositório br](https://github.com/capibr/br): os pacotes @capibr/core, cpf, cnpj, ie e pix em TypeScript e PHP',
     '- [Spec](https://github.com/capibr/spec): os casos de teste compartilhados',
     '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',

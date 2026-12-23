@@ -58,13 +58,13 @@ Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull r
 O roteiro é por fases, e cada fase só termina quando os pacotes estão publicados nas linguagens
 da fase, com a documentação neste site.
 
-| Fase | O que entra                                                                                                                                                  | Situação     |
-| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                           | Em andamento |
-|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`. | Próxima      |
-|  3   | Pagamentos e fiscal: `pix` (com o copia e cola), `boleto`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                             | Planejada    |
-|  4   | Endereço, datas e utilidades: `cep`, `feriados`, `extenso` e o `gerador` de pessoas, empresas, veículos e contas coerentes.                                  | Planejada    |
-|  5   | Novas linguagens: Python e depois Java, com os mesmos nomes e os mesmos casos do spec.                                                                       | Planejada    |
+| Fase | O que entra                                                                                                                                                  | Situação                                           |
+| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                           | Em andamento                                       |
+|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`. | Em andamento: `cnpj` e `ie` com código pronto      |
+|  3   | Pagamentos e fiscal: `pix` (com o copia e cola), `boleto`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                             | Em andamento: as chaves do `pix` com código pronto |
+|  4   | Endereço, datas e utilidades: `cep`, `feriados`, `extenso` e o `gerador` de pessoas, empresas, veículos e contas coerentes.                                  | Planejada                                          |
+|  5   | Novas linguagens: Python e depois Java, com os mesmos nomes e os mesmos casos do spec.                                                                       | Planejada                                          |
 
 O que já existe e o que vem por aí, biblioteca por biblioteca, está no
 [catálogo](/bibliotecas/).
@@ -92,12 +92,12 @@ biblioteca erra.
 
 Os repositórios:
 
-| Repositório                                                               | O que tem                                                   |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [capibr/br](https://github.com/capibr/br)                                 | Os pacotes novos (`core`, `cpf` e os próximos) em TS e PHP. |
-| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                           |
-| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                               |
-| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                  |
+| Repositório                                                               | O que tem                                                                        |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [capibr/br](https://github.com/capibr/br)                                 | Os pacotes novos (`core`, `cpf`, `cnpj`, `ie`, `pix` e os próximos) em TS e PHP. |
+| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                                                |
+| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                                                    |
+| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                                       |
 
 ## Segurança
 

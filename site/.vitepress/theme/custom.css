@@ -93,7 +93,16 @@
     width: 6em;
     padding: 6px 10px;
 }
-.capi-tool input:focus-visible {
+.capi-tool select {
+    padding: 6px 10px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font-size: 14px;
+}
+.capi-tool input:focus-visible,
+.capi-tool select:focus-visible {
     outline: 2px solid var(--vp-c-brand-1);
     outline-offset: 1px;
 }

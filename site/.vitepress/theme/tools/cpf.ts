@@ -2,7 +2,8 @@
 // vendored source (vendor/capibr, aliased as @capibr/cpf in the VitePress
 // config), so the page shows exactly what the package returns.
 import { format, generate, strip, validate } from '@capibr/cpf';
-import { reasonText } from './reasons';
+import { explainReason } from './reasons';
+import { compactMeta, many } from './shared';
 
 export interface CpfInspection {
     valid: boolean;
@@ -20,26 +21,22 @@ export interface CpfInspection {
 
 export function inspectCpf(value: string): CpfInspection {
     const result = validate(value);
-    const meta = result.meta
-        ? Object.fromEntries(Object.entries(result.meta).filter(([, v]) => v !== null))
-        : null;
     const region = result.meta?.uf ?? null;
 
     return {
         valid: result.valid,
         reason: result.reason,
-        reasonText: result.reason ? (reasonText[result.reason] ?? null) : null,
+        reasonText: explainReason('cpf', result.reason),
         normalized: result.normalized,
         formatted: format(value),
         stripped: strip(value),
         region,
         regionStates: region ? region.split('-') : [],
-        meta,
+        meta: compactMeta(result.meta),
     };
 }
 
 /** Generates `count` valid CPFs (clamped to 1..100), masked when `formatted` is true. */
 export function generateCpfs(count: number, formatted: boolean): string[] {
-    const n = Math.min(100, Math.max(1, Math.trunc(Number(count) || 1)));
-    return Array.from({ length: n }, () => generate(formatted));
+    return many(count, () => generate(formatted));
 }

@@ -30,7 +30,10 @@ bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
 | [Bibliotecas](https://capibr.github.io/bibliotecas/) | O catálogo, com o que está disponível e o que vem por aí.        |
 | [core](https://capibr.github.io/bibliotecas/core)    | A base comum: códigos de motivo, resultado, classe base.         |
 | [cpf](https://capibr.github.io/bibliotecas/cpf)      | A API completa do pacote de CPF, em TypeScript e PHP.            |
-| [Ferramentas](https://capibr.github.io/ferramentas/) | Validador e gerador de CPF que rodam no navegador.               |
+| [cnpj](https://capibr.github.io/bibliotecas/cnpj)    | CNPJ numérico e alfanumérico, com matriz ou filial.              |
+| [ie](https://capibr.github.io/bibliotecas/ie)        | Inscrição Estadual dos 27 estados, com a regra de cada UF.       |
+| [pix](https://capibr.github.io/bibliotecas/pix)      | Chaves PIX dos cinco tipos, com o tipo detectado.                |
+| [Ferramentas](https://capibr.github.io/ferramentas/) | Validadores e geradores de CPF, CNPJ, PIX e IE no navegador.     |
 | [Spec](https://capibr.github.io/spec)                | Os casos de teste que toda linguagem precisa passar.             |
 | [Sobre](https://capibr.github.io/sobre)              | A mascote, o roteiro em fases, como contribuir, segurança.       |
 
@@ -63,7 +66,7 @@ O build falha se algum link interno estiver quebrado.
 | `site/public/`               | Logo, favicons e a imagem de compartilhamento.                                 |
 | `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo).   |
 | `scripts/sync-libs.mjs`      | Copia o código das bibliotecas de um clone de `capibr/br` para `vendor/`.      |
-| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra CPFs conhecidos (`npm test`).     |
+| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec (`npm test`).    |
 | `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.      |
 
 ## As bibliotecas em `vendor/`
@@ -71,7 +74,8 @@ O build falha se algum link interno estiver quebrado.
 As ferramentas online rodam o próprio código-fonte dos pacotes, para mostrar exatamente o que
 eles devolvem. Como o CI deste repositório não enxerga o
 [capibr/br](https://github.com/capibr/br), o código usado fica copiado em `vendor/capibr/`
-(`core/src` e `cpf/src`) e o VitePress aponta `@capibr/core` e `@capibr/cpf` para essas cópias.
+(`core`, `cpf`, `cnpj`, `pix` e `ie`, cada um com o seu `src`) e o VitePress aponta os
+`@capibr/<nome>` para essas cópias.
 
 **Não edite `vendor/` à mão.** Para atualizar depois de uma mudança no `br`:
 

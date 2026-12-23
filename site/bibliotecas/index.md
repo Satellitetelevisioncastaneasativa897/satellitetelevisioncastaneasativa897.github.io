@@ -23,9 +23,9 @@ publicada. <Badge type="info" text="Em breve" /> planejada, o nome do pacote é 
 | Biblioteca                                              | Status                                                                                | O que faz                                                                                                                                           |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [cpf](/bibliotecas/cpf)                                 | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Valida, formata e gera CPF, e informa a região fiscal.                                                                                              |
+| [cnpj](/bibliotecas/cnpj)                               | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | CNPJ numérico e alfanumérico (julho de 2026), com matriz ou filial.                                                                                 |
+| [ie](/bibliotecas/ie)                                   | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                                                          |
 | [identum](https://capibr.github.io/safeaccess-identum/) | <Badge type="tip" text="Disponível" />                                                | 13 documentos num pacote só: CPF, CNPJ (com o alfanumérico), CNH, CEP, CNS, PIS, IE dos 27 estados, RENAVAM, placa, título, cartão, PIX e certidão. |
-| cnpj                                                    | <Badge type="info" text="Em breve" />                                                 | CNPJ numérico e alfanumérico, com matriz ou filial.                                                                                                 |
-| ie                                                      | <Badge type="info" text="Em breve" />                                                 | Inscrição Estadual dos 27 estados.                                                                                                                  |
 | cnh                                                     | <Badge type="info" text="Em breve" />                                                 | Número de registro da Carteira Nacional de Habilitação.                                                                                             |
 | renavam                                                 | <Badge type="info" text="Em breve" />                                                 | Registro Nacional de Veículos Automotores.                                                                                                          |
 | placa                                                   | <Badge type="info" text="Em breve" />                                                 | Placa de veículo no padrão antigo e no Mercosul, com conversão entre os dois.                                                                       |
@@ -35,15 +35,17 @@ publicada. <Badge type="info" text="Em breve" /> planejada, o nome do pacote é 
 | certidao                                                | <Badge type="info" text="Em breve" />                                                 | Matrícula das certidões de nascimento, casamento e óbito.                                                                                           |
 
 A `@safeaccess/identum` está publicada no npm e no Packagist (`safeaccess/identum`) e vai ser
-dividida nos pacotes desta tabela, um por documento, sem perder nenhum caso de teste.
+dividida nos pacotes desta tabela, um por documento, sem perder nenhum caso de teste. `cnpj`, `ie`
+e [`pix`](#pagamentos) já saíram dela; no caminho, a IE passou a seguir o SINTEGRA em BA, RS e PE
+de 14 dígitos, onde a identum divergia.
 
 ## Pagamentos
 
-| Biblioteca | Status                                | O que faz                                                                                 |
-| ---------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
-| pix        | <Badge type="info" text="Em breve" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória) e PIX copia e cola (BR Code).        |
-| boleto     | <Badge type="info" text="Em breve" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com vencimento. |
-| bancos     | <Badge type="info" text="Em breve" /> | Lista de bancos com código COMPE e ISPB, e validação de agência e conta.                  |
+| Biblioteca              | Status                                                                                | O que faz                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [pix](/bibliotecas/pix) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave. O copia e cola (BR Code) vem depois. |
+| boleto                  | <Badge type="info" text="Em breve" />                                                 | Linha digitável e código de barras de boletos bancários e de arrecadação, com vencimento.                       |
+| bancos                  | <Badge type="info" text="Em breve" />                                                 | Lista de bancos com código COMPE e ISPB, e validação de agência e conta.                                        |
 
 ## Fiscal
 

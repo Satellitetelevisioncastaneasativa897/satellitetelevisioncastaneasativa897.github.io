@@ -10,9 +10,15 @@
  * and free of runtime emit, and a `const` object of the same values for callers
  * that prefer a named reference.
  *
- * Reasons follow a deterministic precedence when more than one could apply:
- * `invalid_format`, then `wrong_length`, then `bad_check_digit`, then semantic
- * (`unknown_uf`), then lists (`known_invalid`, `denied`). Validators report the first that applies.
+ * The codes are listed in the order of spec/schema/reasons.json. When more than one
+ * could apply, the result is deterministic and identical in both languages:
+ *
+ * 1. A non-string input (plain JavaScript callers only) is `invalid_format`.
+ * 2. The caller's lists come next: an allow-listed value is valid and a deny-listed
+ *    one is `denied`, whatever the checks below would say.
+ * 3. Then each validator runs its own checks and reports the first that fails. A
+ *    document may order them as its rule needs (CPF checks `known_invalid` before the
+ *    check digits, which every all-same-digit CPF happens to satisfy).
  */
 export const ReasonCode = {
     /** Characters or shape are wrong (non-digits, bad separators, wrong charset). */

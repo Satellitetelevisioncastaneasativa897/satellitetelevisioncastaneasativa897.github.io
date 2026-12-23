@@ -13,8 +13,9 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorDir = join(root, 'vendor', 'capibr');
 
-// Packages copied, in dependency order. Each entry is packages/js/<name>/src.
-const packages = ['core', 'cpf'];
+// Packages copied, in dependency order (pix uses cpf and cnpj). Each entry is
+// packages/js/<name>/src.
+const packages = ['core', 'cpf', 'cnpj', 'pix', 'ie'];
 
 const source = process.env.CAPIBR_BR_PATH;
 if (!source) {
@@ -30,9 +31,9 @@ for (const name of packages) {
     }
 }
 
-function commitOf(dir) {
+function git(dir, ...args) {
     try {
-        return execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+        return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).trim();
     } catch {
         return 'unknown';
     }
@@ -59,7 +60,7 @@ Cópias do código-fonte TypeScript dos pacotes Capibr usados pelas ferramentas 
 (\`/ferramentas\`). **Não edite estes arquivos à mão:** eles vêm de
 [capibr/br](https://github.com/capibr/br) pelo script \`scripts/sync-libs.mjs\`.
 
-Origem: commit \`${commitOf(brDir)}\` de capibr/br.
+Origem: commit \`${git(brDir, 'rev-parse', 'HEAD')}\` (branch \`${git(brDir, 'rev-parse', '--abbrev-ref', 'HEAD')}\`) de capibr/br.
 
 | Pacote | Versão | Pasta de origem |
 | ------ | ------ | --------------- |

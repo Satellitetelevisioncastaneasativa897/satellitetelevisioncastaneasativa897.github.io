@@ -44,12 +44,12 @@ features:
       linkText: Conhecer o spec
     - icon: 🔤
       title: CNPJ alfanumérico pronto
-      details: O CNPJ com letras, que a Receita Federal emite desde julho de 2026, já é aceito pela identum ao lado do formato numérico, e o pacote cnpj do Capibr nasce com ele.
-      link: /bibliotecas/#documentos
-      linkText: Ver o catálogo
+      details: O CNPJ com letras, que a Receita Federal emite a partir de julho de 2026, é aceito pelo pacote cnpj ao lado do formato numérico, com a mesma regra de dígito verificador.
+      link: /bibliotecas/cnpj
+      linkText: Ver o pacote cnpj
     - icon: 🧰
       title: Ferramentas no navegador
-      details: Valide e gere CPF direto no site, rodando o próprio código da biblioteca. Nada do que você digita sai da página.
+      details: Valide e gere CPF, CNPJ, chave PIX e IE dos 27 estados direto no site, rodando o próprio código das bibliotecas. Nada do que você digita sai da página.
       link: /ferramentas/
       linkText: Abrir as ferramentas
 ---
@@ -90,7 +90,20 @@ Cpf::generate(true);                 // um CPF válido, com máscara
 
 :::
 
-Os pacotes `@capibr/cpf` e `capibr/cpf` estão em pré-lançamento: o código já está no
+## O que já dá para usar
+
+| Biblioteca                | Status                                                                                | O que faz                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [cpf](/bibliotecas/cpf)   | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Valida, formata e gera CPF, com a região fiscal.          |
+| [cnpj](/bibliotecas/cnpj) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | CNPJ numérico e alfanumérico, com matriz ou filial.       |
+| [ie](/bibliotecas/ie)     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Inscrição Estadual dos 27 estados.                        |
+| [pix](/bibliotecas/pix)   | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX dos cinco tipos, com o tipo detectado.         |
+| [core](/bibliotecas/core) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | A base comum: códigos de motivo, resultado e classe base. |
+
+O resto do roteiro está no [catálogo](/bibliotecas/).
+
+Os pacotes [cpf](/bibliotecas/cpf), [cnpj](/bibliotecas/cnpj), [ie](/bibliotecas/ie) e
+[pix](/bibliotecas/pix) estão em pré-lançamento: o código já está no
 [repositório br](https://github.com/capibr/br) e a primeira versão sai em breve no npm e no
 Packagist. Enquanto isso, a [`@safeaccess/identum`](/bibliotecas/#documentos) já valida 13
 documentos e está publicada.
