@@ -4,6 +4,8 @@ description: '@capibr/cpf e capibr/cpf: validação, formatação e geração de
 
 # cpf <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
 
+<LibHeader name="cpf" />
+
 Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas). Funciona offline: confere
 o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores (módulo
 11), e informa a região fiscal pelo nono dígito.

@@ -12,6 +12,9 @@
         "sync-libs": "node scripts/sync-libs.mjs"
     },
     "devDependencies": {
+        "@fontsource-variable/bricolage-grotesque": "5.3.2",
+        "@fontsource-variable/figtree": "5.3.1",
+        "@fontsource-variable/jetbrains-mono": "5.3.1",
         "esbuild": "0.21.5",
         "vitepress": "1.6.4"
     },

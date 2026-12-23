@@ -22,6 +22,8 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'pix.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ie.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'reasons.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'detect.ts'))};`,
+            `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
             `export { StateEnum } from '@capibr/ie';`,
             `export { ReasonCode } from '@capibr/core';`,
         ].join('\n'),
@@ -58,6 +60,10 @@ const {
     reasonText,
     explainReason,
     ReasonCode,
+    detectKind,
+    inspectDocument,
+    specCases,
+    totalSpecCases,
 } = await import(pathToFileURL(outfile).href);
 
 let checks = 0;
@@ -328,6 +334,48 @@ check('IE: generated ones are valid and follow the length and prefix of the stat
     }
     assert.equal(generateIes(0, 'SP').length, 1);
     assert.equal(generateIes(500, 'SP').length, 100);
+});
+
+// Home page demo (tools/detect.ts) and quality numbers (data/quality.ts)
+
+check('home demo: reads 11 digits as CPF and letters or 14 characters as CNPJ', () => {
+    assert.equal(detectKind('529.982.247-25'), 'cpf');
+    assert.equal(detectKind('5299822472'), 'cpf');
+    assert.equal(detectKind('84.773.274/0001-03'), 'cnpj');
+    assert.equal(detectKind('12.abc.345/01de-35'), 'cnpj');
+    assert.equal(detectKind(''), 'cpf');
+});
+
+check('home demo: verdicts, reasons and facts', () => {
+    const cpf = inspectDocument('529.982.247-25');
+    assert.equal(cpf.valid, true);
+    assert.equal(cpf.empty, false);
+    assert.equal(cpf.formatted, '529.982.247-25');
+    assert.deepEqual(cpf.facts, [{ label: 'Região fiscal', value: 'ES, RJ' }]);
+
+    const bad = inspectDocument('529.982.247-24');
+    assert.equal(bad.valid, false);
+    assert.equal(bad.reason, 'bad_check_digit');
+    assert.ok(bad.reasonText);
+    assert.deepEqual(bad.facts, []);
+
+    const cnpj = inspectDocument('12.ABC.345/01DE-35');
+    assert.equal(cnpj.kind, 'cnpj');
+    assert.equal(cnpj.valid, true);
+    assert.deepEqual(cnpj.facts, [
+        { label: 'Estabelecimento', value: 'Filial' },
+        { label: 'Formato', value: 'Alfanumérico' },
+    ]);
+
+    assert.equal(inspectDocument(' .-/ ').empty, true);
+});
+
+check('quality numbers add up', () => {
+    assert.equal(
+        totalSpecCases,
+        specCases.reduce((sum, item) => sum + item.cases, 0),
+    );
+    assert.equal(totalSpecCases, 600);
 });
 
 await rm(out, { recursive: true, force: true });

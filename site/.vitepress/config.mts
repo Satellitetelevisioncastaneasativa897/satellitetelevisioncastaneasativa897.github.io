@@ -157,10 +157,8 @@ export default defineConfig({
         returnToTopLabel: 'Voltar ao topo',
         langMenuLabel: 'Idioma',
         externalLinkIcon: true,
-        footer: {
-            message: 'Publicado sob a licença MIT.',
-            copyright: 'Copyright © 2026 Felipe Sauer e colaboradores do Capibr',
-        },
+        // The footer is theme/components/CapiFooter.vue, with the license and
+        // the copyright, on the pages without a sidebar.
     },
 });
 

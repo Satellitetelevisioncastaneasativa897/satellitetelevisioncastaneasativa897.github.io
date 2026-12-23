@@ -58,16 +58,28 @@ O build falha se algum link interno estiver quebrado.
 
 ## Estrutura
 
-| Caminho                      | O que é                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------ |
-| `site/`                      | As páginas em Markdown (VitePress).                                            |
-| `site/.vitepress/config.mts` | Configuração: menu, barra lateral, busca, Open Graph, sitemap, aliases.        |
-| `site/.vitepress/theme/`     | Tema: cores da marca, componentes das ferramentas e a lógica delas (`tools/`). |
-| `site/public/`               | Logo, favicons e a imagem de compartilhamento.                                 |
-| `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo).   |
-| `scripts/sync-libs.mjs`      | Copia o código das bibliotecas de um clone de `capibr/br` para `vendor/`.      |
-| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec (`npm test`).    |
-| `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.      |
+| Caminho                      | O que é                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `site/`                      | As páginas em Markdown (VitePress).                                          |
+| `site/.vitepress/config.mts` | Configuração: menu, barra lateral, busca, Open Graph, sitemap, aliases.      |
+| `site/.vitepress/theme/`     | Tema: estilos (`styles/`), componentes da home, das ferramentas e lógica.    |
+| `site/public/`               | Logo, favicons e a imagem de compartilhamento.                               |
+| `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo). |
+| `scripts/sync-libs.mjs`      | Copia o código das bibliotecas de um clone de `capibr/br` para `vendor/`.    |
+| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec (`npm test`).  |
+| `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.    |
+
+## Visual
+
+- **Cores** em `site/.vitepress/theme/styles/tokens.css`, tiradas da Capi: barro `#B0733F`,
+  folha `#1F9D55` e ipê `#FFCD2E`, com tons conferidos para contraste AA no tema claro e no
+  escuro.
+- **Fontes** servidas pelo próprio site (pacotes `@fontsource-variable`, licença SIL OFL):
+  Bricolage Grotesque nos títulos, Figtree no texto e JetBrains Mono no código.
+- **Mascote**: toda imagem da Capi no site vem do `logo` do `config.mts`, que aponta para
+  `site/public/logo.svg`. Para trocar a mascote, troque esse arquivo e os favicons.
+- **Números da qualidade** da home ficam em `site/.vitepress/theme/data/quality.ts`, e o
+  status dos pacotes em `data/catalog.ts`. Atualize os dois junto com o catálogo.
 
 ## As bibliotecas em `vendor/`
 

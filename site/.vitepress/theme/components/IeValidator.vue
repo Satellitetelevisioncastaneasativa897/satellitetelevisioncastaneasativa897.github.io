@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import CopyButton from './CopyButton.vue';
 import { describeRule, generateIes, IE_STATES, ieState, inspectIe } from '../tools/ie';
 
 // Each example sets the state too.
@@ -107,6 +108,12 @@ function useGenerated(): void {
                 <dt>format()</dt>
                 <dd>
                     <code>{{ JSON.stringify(outcome.formatted) }}</code>
+                    <CopyButton
+                        v-if="outcome.valid"
+                        :text="outcome.formatted"
+                        compact
+                        label="Copiar o valor formatado"
+                    />
                 </dd>
                 <dt>meta</dt>
                 <dd>

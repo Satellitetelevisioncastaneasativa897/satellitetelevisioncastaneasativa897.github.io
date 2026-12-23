@@ -4,6 +4,8 @@ description: '@capibr/cnpj e capibr/cnpj: validação, formatação e geração 
 
 # cnpj <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
 
+<LibHeader name="cnpj" />
+
 Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica), no formato
 numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir de julho de 2026.
 Funciona offline: confere o tamanho, os caracteres, as sequências reservadas

@@ -4,6 +4,8 @@ description: '@capibr/core e capibr/core: a base comum dos pacotes Capibr, com c
 
 # core <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
 
+<LibHeader name="core" />
+
 A base comum de todos os pacotes Capibr. Ela define os **códigos de motivo**, o **formato do
 resultado** de uma validação, a **classe base** que cada documento estende e os geradores de
 números aleatórios usados para criar dados de teste.

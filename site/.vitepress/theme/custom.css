@@ -1,210 +1,298 @@
 /*
- * Brand colors, taken from the logo (public/logo.svg): the green of Capi's leaf
- * (#1F9D55, darker #167A41) for links and buttons, the browns of the fur and of
- * the wordmark (#B0733F, #8E5630, #3A2216) for the hero, and the yellow of the
- * check mark (#FFCD2E). The green link color is darkened in light mode to keep
- * a 4.5:1 contrast on white.
+ * Tools (/ferramentas): each tool is a card with the input on top, the
+ * examples as chips and the result below, marked by color and by an icon so
+ * the verdict never depends on color alone.
  */
-:root {
-    --capi-green-dark: #146c3a;
-    --capi-green: #167a41;
-    --capi-green-light: #1f9d55;
-    --capi-green-lighter: #3cc47a;
-    --capi-brown: #8e5630;
-    --capi-brown-light: #b0733f;
-    --capi-brown-dark: #3a2216;
-    --capi-yellow: #ffcd2e;
-    --capi-cream: #ffe8a3;
-
-    --vp-c-brand-1: var(--capi-green-dark);
-    --vp-c-brand-2: var(--capi-green);
-    --vp-c-brand-3: var(--capi-green-light);
-    --vp-c-brand-soft: rgba(31, 157, 85, 0.14);
-
-    --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: linear-gradient(
-        120deg,
-        var(--capi-brown) 35%,
-        var(--capi-green-light)
-    );
-    --vp-home-hero-image-background-image: linear-gradient(
-        -45deg,
-        rgba(255, 205, 46, 0.55) 50%,
-        rgba(31, 157, 85, 0.35) 50%
-    );
-    --vp-home-hero-image-filter: blur(56px);
-}
-
-.dark {
-    --vp-c-brand-1: var(--capi-green-lighter);
-    --vp-c-brand-2: var(--capi-green-light);
-    --vp-c-brand-3: var(--capi-green);
-    --vp-c-brand-soft: rgba(60, 196, 122, 0.16);
-
-    --vp-home-hero-name-background: linear-gradient(
-        120deg,
-        var(--capi-brown-light) 35%,
-        var(--capi-green-lighter)
-    );
-    --vp-home-hero-image-background-image: linear-gradient(
-        -45deg,
-        rgba(176, 115, 63, 0.45) 50%,
-        rgba(31, 157, 85, 0.4) 50%
-    );
-}
-
-/* Brand buttons: white text on green in both modes. */
-:root,
-.dark {
-    --vp-button-brand-text: #ffffff;
-    --vp-button-brand-hover-text: #ffffff;
-    --vp-button-brand-active-text: #ffffff;
-    --vp-button-brand-bg: var(--capi-green);
-    --vp-button-brand-hover-bg: var(--capi-green-dark);
-    --vp-button-brand-active-bg: var(--capi-green-dark);
-}
-
-/* Tools (/ferramentas) */
 .capi-tool {
     display: grid;
-    gap: 14px;
-    margin: 16px 0 24px;
-    padding: 20px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 12px;
-    background: var(--vp-c-bg-soft);
+    gap: 16px;
+    margin: 20px 0 28px;
+    padding: 22px;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-l);
+    background: var(--capi-surface);
+    box-shadow: var(--capi-shadow-2);
 }
+
 .capi-field {
     display: grid;
-    gap: 6px;
-    font-weight: 600;
+    gap: 8px;
+    font-weight: 650;
 }
+
 .capi-tool input[type='text'],
 .capi-tool input[type='number'] {
-    padding: 10px 12px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 8px;
-    background: var(--vp-c-bg);
+    padding: 12px 14px;
+    border: 2px solid var(--capi-line-strong);
+    border-radius: 12px;
+    background: var(--capi-surface-2);
     color: var(--vp-c-text-1);
     font-family: var(--vp-font-family-mono);
-    font-size: 16px;
+    font-size: 18px;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s;
 }
+
 .capi-tool input[type='number'] {
     width: 6em;
     padding: 6px 10px;
+    font-size: 16px;
 }
+
 .capi-tool select {
+    min-height: 38px;
     padding: 6px 10px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 8px;
-    background: var(--vp-c-bg);
+    border: 1px solid var(--capi-line-strong);
+    border-radius: 10px;
+    background: var(--capi-surface-2);
     color: var(--vp-c-text-1);
     font-size: 14px;
 }
-.capi-tool input:focus-visible,
-.capi-tool select:focus-visible {
-    outline: 2px solid var(--vp-c-brand-1);
-    outline-offset: 1px;
+
+.capi-tool input[type='text']:focus,
+.capi-tool input[type='number']:focus,
+.capi-tool select:focus {
+    outline: none;
+    border-color: var(--capi-accent);
+    background: var(--capi-surface);
+    box-shadow: 0 0 0 4px var(--capi-accent-soft);
 }
+
+.capi-tool input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--capi-folha-600);
+}
+
 .capi-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
 }
+
 .capi-hint {
+    margin: 0;
     color: var(--vp-c-text-2);
     font-size: 14px;
-    margin: 0;
 }
+
 .capi-inline,
 .capi-check {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
+    font-weight: 600;
 }
-.capi-chip,
-.capi-copy {
-    padding: 2px 10px;
-    border: 1px solid var(--vp-c-divider);
+
+.capi-chip {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--capi-line-strong);
     border-radius: 999px;
+    color: var(--vp-c-text-2);
+    font-family: var(--vp-font-family-mono);
+    font-size: 13px;
+    transition:
+        border-color 0.2s,
+        color 0.2s,
+        background-color 0.2s;
+}
+
+.capi-chip:hover {
+    border-color: var(--capi-warm);
+    background: var(--capi-warm-soft);
+    color: var(--vp-c-text-1);
+}
+
+.capi-button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--capi-line-strong);
+    border-radius: 10px;
+    background: var(--capi-surface);
+    color: var(--vp-c-text-1);
+    font-family: var(--capi-font-display);
+    font-weight: 650;
+    font-size: 14.5px;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.capi-button:hover {
+    border-color: var(--capi-accent);
+    background: var(--capi-accent-soft);
+}
+
+.capi-button.is-brand {
+    border-color: transparent;
+    background: var(--capi-folha-600);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -4px rgba(22, 122, 65, 0.55);
+}
+
+.capi-button.is-brand:hover {
+    background: var(--capi-folha-700);
+}
+
+.capi-result {
+    padding: 16px 18px;
+    border: 1px solid var(--capi-line);
+    border-left-width: 4px;
+    border-radius: 14px;
+    transition:
+        background-color 0.25s,
+        border-color 0.25s;
+}
+
+.capi-result.is-valid {
+    border-color: color-mix(in srgb, var(--capi-valid) 45%, transparent);
+    border-left-color: var(--capi-valid);
+    background: color-mix(in srgb, var(--capi-valid) 7%, transparent);
+}
+
+.capi-result.is-invalid {
+    border-color: color-mix(in srgb, var(--capi-invalid) 40%, transparent);
+    border-left-color: var(--capi-invalid);
+    background: color-mix(in srgb, var(--capi-invalid) 6%, transparent);
+}
+
+.capi-verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    font-family: var(--capi-font-display);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.capi-verdict::before {
+    content: '';
+    flex: none;
+    align-self: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: currentColor;
+    -webkit-mask: var(--capi-verdict-icon) center / 22px no-repeat;
+    mask: var(--capi-verdict-icon) center / 22px no-repeat;
+}
+
+.capi-result.is-valid .capi-verdict {
+    color: var(--capi-valid);
+    --capi-verdict-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5.2 8.2-6 6.5a1 1 0 0 1-1.5 0l-2.9-3a1 1 0 1 1 1.4-1.4l2.2 2.2 5.3-5.7a1 1 0 0 1 1.5 1.4z'/%3E%3C/svg%3E");
+}
+
+.capi-result.is-invalid .capi-verdict {
+    color: var(--capi-invalid);
+    --capi-verdict-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm4.2 13.8a1 1 0 0 1-1.4 1.4L12 13.4l-2.8 2.8a1 1 0 0 1-1.4-1.4l2.8-2.8-2.8-2.8a1 1 0 0 1 1.4-1.4l2.8 2.8 2.8-2.8a1 1 0 0 1 1.4 1.4L13.4 12z'/%3E%3C/svg%3E");
+}
+
+.capi-reason-text {
+    flex-basis: 100%;
+    color: var(--vp-c-text-1);
+    font-family: var(--capi-font-text);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.capi-result dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 6px 16px;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--capi-line);
+}
+
+.capi-result dt {
     font-family: var(--vp-font-family-mono);
     font-size: 13px;
     color: var(--vp-c-text-2);
 }
-.capi-copy {
-    font-family: var(--vp-font-family-base);
-}
-.capi-chip:hover,
-.capi-copy:hover {
-    border-color: var(--vp-c-brand-1);
-    color: var(--vp-c-brand-1);
-}
-.capi-button {
-    padding: 6px 14px;
-    border: 1px solid var(--vp-c-brand-1);
-    border-radius: 8px;
-    color: var(--vp-c-brand-1);
-    font-weight: 600;
-    font-size: 14px;
-}
-.capi-button:hover {
-    background: var(--vp-c-brand-soft);
-}
-.capi-button.is-brand {
-    border-color: var(--vp-button-brand-bg);
-    background: var(--vp-button-brand-bg);
-    color: var(--vp-button-brand-text);
-}
-.capi-button.is-brand:hover {
-    background: var(--vp-button-brand-hover-bg);
-}
-.capi-result {
-    padding: 14px 16px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 8px;
-}
-.capi-result.is-valid {
-    border-color: var(--vp-c-green-2);
-    background: var(--vp-c-green-soft);
-}
-.capi-result.is-invalid {
-    border-color: var(--vp-c-red-2);
-    background: var(--vp-c-red-soft);
-}
-.capi-verdict {
-    margin: 0 0 10px;
-    font-weight: 700;
-}
-.capi-reason-text {
-    font-weight: 400;
-    color: var(--vp-c-text-2);
-}
-.capi-result dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 4px 16px;
-    margin: 0;
-}
-.capi-result dt {
-    font-family: var(--vp-font-family-mono);
-    color: var(--vp-c-text-2);
-}
+
 .capi-result dd {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     margin: 0;
+    min-height: 32px;
     word-break: break-all;
 }
+
 .capi-list {
     display: grid;
-    gap: 6px;
+    gap: 12px;
     justify-items: start;
 }
+
+.capi-list-items {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    max-height: 420px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    counter-reset: capi-item;
+}
+
 .capi-list-item {
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 6px 6px 6px 12px;
+    border: 1px solid var(--capi-line);
+    border-radius: 10px;
+    background: var(--capi-surface-2);
 }
-.capi-list-item code {
+
+.vp-doc .capi-list-item code {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--vp-c-text-1);
     font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.capi-list-empty {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--capi-line-strong);
+    border-radius: 12px;
+    color: var(--vp-c-text-2);
+    font-size: 14.5px;
+}
+
+/* The tools sit inside .vp-doc, whose list rules would win otherwise. */
+.vp-doc .capi-list-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vp-doc .capi-list-items li + li {
+    margin-top: 0;
+}
+
+.dark .capi-tool {
+    background: var(--capi-tronco-2);
+}
+
+.dark .capi-tool input[type='text'],
+.dark .capi-tool input[type='number'],
+.dark .capi-tool select,
+.dark .capi-list-item {
+    background: var(--capi-tronco);
 }

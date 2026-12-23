@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import CopyButton from './CopyButton.vue';
 import type { PixKeyType } from '@capibr/pix';
 import { generatePixKey, inspectPix, PIX_KEY_TYPES } from '../tools/pix';
 
@@ -88,6 +89,12 @@ function useGenerated(): void {
                 <dt>normalized</dt>
                 <dd>
                     <code>{{ JSON.stringify(outcome.normalized) }}</code>
+                    <CopyButton
+                        v-if="outcome.valid"
+                        :text="outcome.normalized"
+                        compact
+                        label="Copiar a chave normalizada"
+                    />
                 </dd>
                 <dt>meta</dt>
                 <dd>

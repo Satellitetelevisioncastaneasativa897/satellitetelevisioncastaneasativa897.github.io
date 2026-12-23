@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import CopyButton from './CopyButton.vue';
 import { generateCpfs, inspectCpf } from '../tools/cpf';
 
 const examples = ['529.982.247-25', '529.982.247-24', '111.111.111-11', '5299822472'];
@@ -69,6 +70,12 @@ function useGenerated(): void {
                 <dt>format()</dt>
                 <dd>
                     <code>{{ JSON.stringify(outcome.formatted) }}</code>
+                    <CopyButton
+                        v-if="outcome.valid"
+                        :text="outcome.formatted"
+                        compact
+                        label="Copiar o valor formatado"
+                    />
                 </dd>
                 <dt>meta</dt>
                 <dd>

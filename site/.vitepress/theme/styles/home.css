@@ -1,0 +1,1202 @@
+/*
+ * Home page and footer. One loud thing, the live demo in the hero (the verdict
+ * lands like a rubber stamp on a document), and everything around it quiet.
+ * The fine wavy lines are a guilloche, the security print of Brazilian
+ * documents and banknotes.
+ */
+
+.VPHome {
+    margin-bottom: 0 !important;
+}
+
+/* Hero */
+.capi-hero {
+    position: relative;
+    padding: 40px 0 72px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.capi-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(60% 55% at 8% 0%, rgba(255, 205, 46, 0.2), transparent 70%),
+        radial-gradient(50% 60% at 95% 30%, rgba(31, 157, 85, 0.14), transparent 70%);
+}
+
+.dark .capi-hero::before {
+    background:
+        radial-gradient(60% 55% at 8% 0%, rgba(214, 154, 98, 0.16), transparent 70%),
+        radial-gradient(50% 60% at 95% 30%, rgba(31, 157, 85, 0.16), transparent 70%);
+}
+
+.capi-hero-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--capi-pattern);
+    -webkit-mask-image:
+        url('../assets/guilloche.svg'), linear-gradient(180deg, #000 0%, transparent 85%);
+    mask-image: url('../assets/guilloche.svg'), linear-gradient(180deg, #000 0%, transparent 85%);
+    -webkit-mask-size:
+        320px 160px,
+        100% 100%;
+    mask-size:
+        320px 160px,
+        100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.capi-hero-grid {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+}
+
+@media (min-width: 960px) {
+    .capi-hero {
+        padding: 64px 0 96px;
+    }
+
+    .capi-hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: 64px;
+    }
+}
+
+.capi-hero-copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+}
+
+.capi-hero-title {
+    margin: 0;
+    max-width: 13ch;
+    color: var(--capi-title);
+    font-family: var(--capi-font-display);
+    font-size: clamp(44px, 6.4vw, 74px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.capi-hero-lede {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--capi-ink-2);
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.capi-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.capi-hero .capi-install {
+    width: 100%;
+}
+
+/* The live demo */
+.capi-demo {
+    position: relative;
+    padding-top: 76px;
+}
+
+.capi-demo-mascot {
+    position: absolute;
+    top: 0;
+    right: 28px;
+    width: 128px;
+    height: 128px;
+    z-index: 0;
+    filter: drop-shadow(0 10px 14px rgba(58, 34, 22, 0.25));
+    transform-origin: 50% 90%;
+    animation: capi-bob 5.5s ease-in-out infinite;
+}
+
+.capi-demo.is-valid .capi-demo-mascot {
+    animation:
+        capi-hop 0.7s var(--capi-ease-out),
+        capi-bob 5.5s ease-in-out 0.7s infinite;
+}
+
+@keyframes capi-bob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(-1.5deg);
+    }
+}
+
+@keyframes capi-hop {
+    0% {
+        transform: translateY(0) scale(1, 1);
+    }
+    25% {
+        transform: translateY(2px) scale(1.04, 0.95);
+    }
+    55% {
+        transform: translateY(-22px) scale(0.97, 1.04) rotate(3deg);
+    }
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+}
+
+.capi-demo-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 18px;
+    padding: 26px;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-l);
+    background: var(--capi-surface);
+    box-shadow: var(--capi-shadow-3);
+}
+
+.capi-demo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--capi-pattern);
+    opacity: 0.6;
+    pointer-events: none;
+    -webkit-mask-image:
+        url('../assets/guilloche.svg'), linear-gradient(200deg, #000 0%, transparent 45%);
+    mask-image: url('../assets/guilloche.svg'), linear-gradient(200deg, #000 0%, transparent 45%);
+    -webkit-mask-size:
+        320px 160px,
+        100% 100%;
+    mask-size:
+        320px 160px,
+        100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.capi-demo-card > * {
+    position: relative;
+}
+
+.capi-demo-title {
+    margin: 0;
+    font-family: var(--capi-font-display);
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+.capi-demo-sub {
+    margin: 2px 0 0;
+    color: var(--capi-ink-3);
+    font-size: 15px;
+}
+
+.capi-demo-field {
+    position: relative;
+    display: block;
+}
+
+.capi-demo-field input {
+    width: 100%;
+    padding: 16px 76px 16px 18px;
+    border: 2px solid var(--capi-line-strong);
+    border-radius: 14px;
+    background: var(--capi-surface-2);
+    color: var(--capi-ink);
+    font-family: var(--capi-font-mono);
+    font-size: clamp(18px, 2.4vw, 23px);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s;
+}
+
+.capi-demo-field input:focus {
+    outline: none;
+    border-color: var(--capi-accent);
+    background: var(--capi-surface);
+    box-shadow: 0 0 0 4px var(--capi-accent-soft);
+}
+
+.capi-demo-kind {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--capi-warm-soft);
+    color: var(--capi-warm);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.capi-demo-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 16px;
+    min-height: 172px;
+    padding: 18px;
+    border: 1px dashed var(--capi-line-strong);
+    border-radius: 14px;
+}
+
+.capi-demo-empty {
+    margin: 0;
+    color: var(--capi-ink-3);
+}
+
+.capi-demo-facts {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+}
+
+/* Side by side when there is room: facts on the left, the stamp on the right.
+   On narrow screens the stamp comes first, as in the markup. */
+@media (min-width: 520px) {
+    .capi-demo-result {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .capi-demo-result .capi-stamp {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 4px 4px 0 0;
+    }
+
+    .capi-demo-result .capi-demo-facts {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+.capi-demo-facts > div {
+    display: grid;
+    gap: 2px;
+}
+
+.capi-demo-facts dt {
+    color: var(--capi-ink-3);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.capi-demo-facts dd {
+    margin: 0;
+    color: var(--capi-ink);
+    font-weight: 600;
+}
+
+.capi-demo-facts code {
+    font-family: var(--capi-font-mono);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.capi-demo-why {
+    display: block;
+    margin-top: 2px;
+    color: var(--capi-ink-2);
+    font-size: 14px;
+    font-weight: 450;
+}
+
+/* The stamp */
+.capi-stamp {
+    justify-self: start;
+    padding: 6px 16px;
+    border: 3px solid currentColor;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 0 0 2px var(--capi-surface),
+        inset 0 0 0 4px currentColor;
+    font-family: var(--capi-font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    --capi-stamp-angle: -7deg;
+    transform: rotate(var(--capi-stamp-angle));
+    animation: capi-stamp 0.45s var(--capi-ease-out);
+}
+
+.capi-stamp.is-valid {
+    color: var(--capi-valid);
+    background: var(--capi-accent-soft);
+}
+
+.capi-stamp.is-invalid {
+    color: var(--capi-invalid);
+    background: color-mix(in srgb, var(--capi-invalid) 10%, transparent);
+    --capi-stamp-angle: 5deg;
+}
+
+@keyframes capi-stamp {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--capi-stamp-angle)) scale(1.7);
+    }
+    60% {
+        opacity: 1;
+        transform: rotate(var(--capi-stamp-angle)) scale(0.94);
+    }
+    100% {
+        transform: rotate(var(--capi-stamp-angle)) scale(1);
+    }
+}
+
+.capi-demo-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.capi-demo-examples-label {
+    color: var(--capi-ink-3);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.capi-demo-examples button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--capi-line-strong);
+    border-radius: 999px;
+    color: var(--capi-ink-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition:
+        border-color 0.2s,
+        color 0.2s,
+        background-color 0.2s;
+}
+
+.capi-demo-examples button:hover {
+    border-color: var(--capi-warm);
+    color: var(--capi-ink);
+}
+
+.capi-demo-examples button[aria-pressed='true'] {
+    border-color: var(--capi-ink);
+    background: var(--capi-ink);
+    color: var(--capi-surface);
+}
+
+/* Document strip */
+.capi-strip {
+    border-top: 1px solid var(--capi-line);
+    border-bottom: 1px solid var(--capi-line);
+    background: var(--capi-surface-2);
+}
+
+.capi-strip-inner {
+    display: grid;
+    gap: 20px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+@media (min-width: 960px) {
+    .capi-strip-inner {
+        grid-template-columns: auto 1fr;
+        gap: 40px;
+    }
+}
+
+.capi-strip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.capi-strip-title {
+    margin: 0;
+    color: var(--capi-ink-3);
+    font-family: var(--capi-font-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.capi-strip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-doc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.capi-doc-chip.is-ready {
+    border: 1px solid color-mix(in srgb, var(--capi-accent) 40%, transparent);
+    background: var(--capi-accent-soft);
+    color: var(--capi-accent);
+    transition: background-color 0.2s;
+}
+
+.capi-doc-chip.is-ready:hover {
+    background: color-mix(in srgb, var(--capi-accent) 22%, transparent);
+}
+
+.capi-doc-chip svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.capi-doc-chip.is-soon {
+    border: 1px dashed var(--capi-line-strong);
+    color: var(--capi-ink-2);
+}
+
+/* Sections */
+.capi-section {
+    padding: 72px 0;
+}
+
+@media (min-width: 960px) {
+    .capi-section {
+        padding: 104px 0;
+    }
+}
+
+.capi-section-head {
+    display: grid;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: 40px;
+}
+
+.capi-section-title {
+    margin: 0;
+    color: var(--capi-title);
+    font-family: var(--capi-font-display);
+    font-size: clamp(30px, 3.8vw, 46px);
+    font-weight: 780;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.capi-section-lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--capi-ink-2);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.capi-section-lede a {
+    color: var(--capi-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Bento */
+.capi-bento {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 720px) {
+    .capi-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .capi-tile.is-cnpj,
+    .capi-tile.is-reasons,
+    .capi-tile.is-ufs,
+    .capi-tile.is-browser {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 1080px) {
+    .capi-bento {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .capi-tile.is-cnpj {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span 2;
+    }
+
+    .capi-tile.is-deps {
+        grid-column: 3 / span 2;
+    }
+
+    .capi-tile.is-reasons {
+        grid-column: auto;
+    }
+
+    .capi-tile.is-ufs,
+    .capi-tile.is-browser {
+        grid-column: span 2;
+    }
+}
+
+.capi-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-l);
+    background: var(--capi-surface-2);
+}
+
+.capi-tile h3 {
+    margin: 0;
+    color: var(--capi-ink);
+    font-family: var(--capi-font-display);
+    font-size: 21px;
+    font-weight: 720;
+    letter-spacing: -0.015em;
+}
+
+.capi-tile p {
+    margin: 0;
+    color: var(--capi-ink-2);
+    font-size: 15.5px;
+    line-height: 1.6;
+}
+
+.capi-tile code {
+    font-family: var(--capi-font-mono);
+    font-size: 0.9em;
+}
+
+.capi-tile p code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--vp-code-bg);
+    color: var(--vp-code-color);
+}
+
+.capi-tile-link {
+    margin-top: auto;
+    width: fit-content;
+    color: var(--capi-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+.capi-tile.is-cnpj {
+    background:
+        radial-gradient(90% 70% at 100% 100%, rgba(255, 205, 46, 0.35), transparent 65%),
+        var(--capi-surface-2);
+    justify-content: flex-start;
+}
+
+.dark .capi-tile.is-cnpj {
+    background:
+        radial-gradient(90% 70% at 100% 100%, rgba(255, 205, 46, 0.12), transparent 65%),
+        var(--capi-surface-2);
+}
+
+.capi-tile.is-cnpj h3 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    line-height: 1.1;
+}
+
+.capi-tile .capi-tile-cnpj {
+    margin: auto 0 8px;
+    padding: 18px 0 6px;
+    color: var(--capi-ink);
+    font-family: var(--capi-font-mono);
+    font-size: clamp(24px, 3.2vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.capi-tile-cnpj mark {
+    padding: 0 2px;
+    border-radius: 4px;
+    background: linear-gradient(transparent 58%, var(--capi-ipe-400) 58%);
+    color: inherit;
+}
+
+.dark .capi-tile-cnpj mark {
+    background: linear-gradient(transparent 58%, rgba(255, 205, 46, 0.55) 58%);
+}
+
+.capi-tree {
+    display: grid;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-tree li {
+    position: relative;
+    width: fit-content;
+    padding: 6px 12px;
+    border: 1px solid var(--capi-line-strong);
+    border-radius: 9px;
+    background: var(--capi-surface);
+    color: var(--capi-ink);
+    font-size: 14.5px;
+}
+
+.capi-tree li + li {
+    margin-left: 28px;
+}
+
+.capi-tree li + li::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: -8px;
+    width: 14px;
+    height: 24px;
+    border-left: 2px solid var(--capi-line-strong);
+    border-bottom: 2px solid var(--capi-line-strong);
+    border-bottom-left-radius: 8px;
+}
+
+.capi-tree li.is-end {
+    border-style: dashed;
+    color: var(--capi-ink-3);
+    font-style: italic;
+}
+
+.capi-api,
+.capi-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-api code,
+.capi-reasons code {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 13.5px;
+}
+
+.capi-api code {
+    background: var(--capi-accent-soft);
+    color: var(--capi-accent);
+}
+
+.capi-reasons code {
+    background: color-mix(in srgb, var(--capi-invalid) 10%, transparent);
+    color: var(--capi-invalid);
+}
+
+.capi-ufs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-ufs li {
+    padding: 5px 0;
+    border-radius: 7px;
+    background: var(--capi-surface);
+    border: 1px solid var(--capi-line);
+    color: var(--capi-ink-2);
+    font-family: var(--capi-font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.capi-tile.is-browser {
+    background: var(--capi-folha-900);
+    border-color: transparent;
+    color: #ecf8f1;
+}
+
+.capi-tile.is-browser h3 {
+    color: #ffffff;
+}
+
+.capi-tile.is-browser p {
+    color: #d2f0de;
+}
+
+.capi-tile.is-browser .capi-tile-link {
+    color: var(--capi-ipe-400);
+}
+
+.dark .capi-tile.is-browser {
+    background: #0e2a1b;
+    border-color: rgba(92, 208, 143, 0.25);
+}
+
+/* Code showcase */
+.capi-code {
+    background: var(--capi-surface-2);
+    border-top: 1px solid var(--capi-line);
+    border-bottom: 1px solid var(--capi-line);
+}
+
+.capi-code-duo {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 960px) {
+    .capi-code-duo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.capi-code-pane {
+    min-width: 0;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-l);
+    background: var(--vp-code-block-bg);
+    box-shadow: var(--capi-shadow-2);
+    overflow: hidden;
+}
+
+.capi-code-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--capi-line);
+    color: var(--capi-ink-2);
+    font-family: var(--capi-font-mono);
+    font-size: 13.5px;
+}
+
+.capi-code-lang {
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-family: var(--capi-font-text);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.capi-code-lang.is-ts {
+    background: rgba(49, 120, 198, 0.14);
+    color: #255f9e;
+}
+
+.capi-code-lang.is-php {
+    background: rgba(119, 123, 180, 0.18);
+    color: #4f5394;
+}
+
+.dark .capi-code-lang.is-ts {
+    color: #8ab8ec;
+}
+
+.dark .capi-code-lang.is-php {
+    color: #b3b6e6;
+}
+
+.capi-code-duo.vp-doc div[class*='language-'] {
+    margin: 0 !important;
+    border: 0;
+    border-radius: 0 !important;
+    box-shadow: none;
+    background: transparent;
+}
+
+.capi-code-duo.vp-doc div[class*='language-'] pre {
+    padding: 18px 0;
+}
+
+.capi-code-duo.vp-doc div[class*='language-'] code {
+    font-size: 13.5px;
+}
+
+.capi-code-duo.vp-doc div[class*='language-'] > span.lang {
+    display: none;
+}
+
+/* Catalog */
+.capi-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-catalog li {
+    display: flex;
+}
+
+.capi-lib-card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    width: 100%;
+    padding: 22px;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-m);
+    background: var(--capi-surface);
+    box-shadow: var(--capi-shadow-1);
+    color: var(--capi-ink);
+    text-decoration: none;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.capi-lib-card:hover {
+    border-color: var(--capi-accent);
+    box-shadow: var(--capi-shadow-2);
+}
+
+.capi-lib-card.is-more {
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+}
+
+.capi-lib-name {
+    font-family: var(--capi-font-mono);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.capi-lib-card.is-more .capi-lib-name {
+    font-family: var(--capi-font-display);
+    font-size: 19px;
+}
+
+.capi-lib-scope {
+    color: var(--capi-ink-3);
+    font-weight: 500;
+}
+
+.capi-lib-summary {
+    color: var(--capi-ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Quality */
+.capi-quality {
+    position: relative;
+}
+
+.capi-quality-grid {
+    display: grid;
+    gap: 48px;
+}
+
+@media (min-width: 1024px) {
+    .capi-quality-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: 64px;
+    }
+}
+
+.capi-section-head.is-left {
+    margin-bottom: 32px;
+}
+
+.capi-gates {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--capi-line);
+}
+
+@media (min-width: 640px) {
+    .capi-gates {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 32px;
+    }
+}
+
+.capi-gate {
+    display: grid;
+    gap: 6px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--capi-line);
+}
+
+.capi-gate dt {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+
+.capi-gate-value {
+    color: var(--capi-warm);
+    font-family: var(--capi-font-display);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.capi-gate-label {
+    color: var(--capi-ink);
+    font-weight: 700;
+}
+
+.capi-gate dd {
+    margin: 0;
+    color: var(--capi-ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.capi-spec-card {
+    margin: 0;
+    padding: 26px;
+    border: 1px solid var(--capi-line);
+    border-radius: var(--capi-radius-l);
+    background: var(--capi-surface);
+    box-shadow: var(--capi-shadow-2);
+}
+
+.capi-spec-card figcaption {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 22px;
+}
+
+.capi-spec-card-title {
+    font-family: var(--capi-font-display);
+    font-size: 20px;
+    font-weight: 720;
+}
+
+.capi-spec-card-note {
+    color: var(--capi-ink-3);
+    font-size: 14.5px;
+}
+
+.capi-bars {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-bar-row {
+    display: grid;
+    grid-template-columns: 52px 1fr 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    color: var(--capi-ink);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.capi-bar-row:hover {
+    background: var(--capi-surface-2);
+}
+
+.capi-bar-doc {
+    font-weight: 700;
+    font-size: 14.5px;
+}
+
+.capi-bar-track {
+    height: 14px;
+}
+
+.capi-bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--capi-folha-500);
+}
+
+.dark .capi-bar-fill {
+    background: var(--capi-folha-300);
+}
+
+.capi-bar-value {
+    font-family: var(--capi-font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.capi-spec-card-foot {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--capi-line);
+    color: var(--capi-ink-3);
+    font-size: 14px;
+}
+
+.capi-spec-card-foot a {
+    color: var(--capi-accent);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Footer */
+.capi-footer {
+    position: relative;
+    border-top: 1px solid var(--capi-line);
+    background: var(--capi-surface-2);
+}
+
+.capi-footer-grid {
+    display: grid;
+    gap: 36px;
+    padding-top: 56px;
+    padding-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+    .capi-footer-grid {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.capi-footer-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.capi-footer-mascot {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    transform: rotate(-6deg);
+}
+
+.capi-footer-name {
+    margin: 4px 0 6px;
+    font-family: var(--capi-font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.capi-footer-line {
+    margin: 0;
+    max-width: 38ch;
+    color: var(--capi-ink-2);
+    line-height: 1.6;
+}
+
+.capi-footer-title {
+    margin: 0 0 12px;
+    color: var(--capi-ink);
+    font-weight: 750;
+}
+
+.capi-footer-col ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.capi-footer-col a {
+    color: var(--capi-ink-2);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.capi-footer-col a:hover {
+    color: var(--capi-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.capi-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding-top: 20px;
+    padding-bottom: 28px;
+    border-top: 1px solid var(--capi-line);
+    color: var(--capi-ink-3);
+    font-size: 14px;
+}
+
+.capi-footer-legal p {
+    margin: 0;
+}
+
+/* Dark mode: cards lift off the page with the lighter brown, fields sink. */
+.dark .capi-demo-card,
+.dark .capi-lib-card,
+.dark .capi-spec-card {
+    background: var(--capi-tronco-2);
+}
+
+.dark .capi-demo-field input {
+    background: var(--capi-tronco);
+}
+
+.dark .capi-tile {
+    background: #1d1712;
+}
+
+.dark .capi-tree li,
+.dark .capi-ufs li {
+    background: var(--capi-tronco-3);
+}

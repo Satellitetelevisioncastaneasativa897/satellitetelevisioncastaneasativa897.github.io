@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import CopyButton from './CopyButton.vue';
 import { generateCnpjs, inspectCnpj } from '../tools/cnpj';
 
 const examples = [
@@ -80,6 +81,12 @@ function useGenerated(alphanumeric: boolean): void {
                 <dt>format()</dt>
                 <dd>
                     <code>{{ JSON.stringify(outcome.formatted) }}</code>
+                    <CopyButton
+                        v-if="outcome.valid"
+                        :text="outcome.formatted"
+                        compact
+                        label="Copiar o valor formatado"
+                    />
                 </dd>
                 <dt>meta</dt>
                 <dd>

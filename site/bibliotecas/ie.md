@@ -4,6 +4,8 @@ description: '@capibr/ie e capibr/ie: validação e geração de Inscrição Est
 
 # ie <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
 
+<LibHeader name="ie" />
+
 Validação e geração de Inscrição Estadual (IE), com a regra de cada um dos 27 estados. Cada UF
 escreve a IE de um jeito: a quantidade de dígitos, os dígitos iniciais fixos e o cálculo do
 dígito verificador mudam de estado para estado, então toda chamada recebe **o número e o

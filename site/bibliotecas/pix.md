@@ -4,6 +4,8 @@ description: '@capibr/pix e capibr/pix: validação e geração de chaves PIX (C
 
 # pix <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
 
+<LibHeader name="pix" />
+
 Validação e geração de chaves PIX dos cinco tipos do DICT do Banco Central: CPF, CNPJ, e-mail,
 telefone e chave aleatória (EVP). Funciona offline: descobre o tipo pela forma da chave, confere
 o dígito verificador do CPF e do CNPJ e devolve o tipo em `meta.keyType`.

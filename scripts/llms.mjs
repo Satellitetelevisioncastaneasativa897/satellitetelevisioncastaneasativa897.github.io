@@ -41,6 +41,7 @@ function plain(markdown) {
     return markdown
         .replace(/<style>[\s\S]*?<\/style>\s*/g, '')
         .replace(/<img [^>]*>\s*/g, '')
+        .replace(/<LibHeader [^>]*\/>\s*/g, '')
         .replace(/<Badge [^>]*text="([^"]+)"[^>]*\/>/g, '**$1**')
         .replace(/^:::\s*code-group\s*$\n?/gm, '')
         .replace(/^:::\s*(warning|tip|info|danger)\s+(.+)$/gm, '**$2:**')
