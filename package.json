@@ -1,0 +1,21 @@
+{
+    "private": true,
+    "name": "capibr-site",
+    "description": "Site da organização Capibr: catálogo, documentação e ferramentas online das bibliotecas.",
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "dev": "vitepress dev site",
+        "build": "vitepress build site && node scripts/llms.mjs",
+        "preview": "vitepress preview site",
+        "test": "node scripts/smoke.mjs",
+        "sync-libs": "node scripts/sync-libs.mjs"
+    },
+    "devDependencies": {
+        "esbuild": "0.21.5",
+        "vitepress": "1.6.4"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}

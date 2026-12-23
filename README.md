@@ -1,0 +1,105 @@
+<div align="center">
+
+<img src="site/public/logo.svg" alt="Capi, a capivara do Capibr" width="120" height="120">
+
+<h1>capibr.github.io</h1>
+
+<p><strong>Ferramentas abertas para o que só existe no Brasil.</strong></p>
+
+<p>
+O site da organização <a href="https://github.com/capibr">Capibr</a>: o catálogo das
+bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
+<a href="https://capibr.github.io/">capibr.github.io</a>.
+</p>
+
+<p>
+<a href="https://github.com/capibr/capibr.github.io/actions/workflows/deploy.yml"><img alt="Site" src="https://img.shields.io/github/actions/workflow/status/capibr/capibr.github.io/deploy.yml?branch=main&amp;style=flat-square&amp;label=site&amp;color=1f9d55"></a>
+<a href="LICENSE"><img alt="Licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-1f9d55?style=flat-square"></a>
+<img alt="Node.js 22 ou mais recente" src="https://img.shields.io/badge/node-%E2%89%A522-1f9d55?style=flat-square">
+<img alt="VitePress 1.6.4" src="https://img.shields.io/badge/VitePress-1.6.4-1f9d55?style=flat-square">
+</p>
+
+</div>
+
+## O que tem no site
+
+| Página                                               | O que mostra                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------------- |
+| [Início](https://capibr.github.io/)                  | O que é o Capibr, o que as bibliotecas têm em comum, instalação. |
+| [Começar](https://capibr.github.io/guia/comecar)     | Instalação com npm e composer e o primeiro exemplo.              |
+| [Bibliotecas](https://capibr.github.io/bibliotecas/) | O catálogo, com o que está disponível e o que vem por aí.        |
+| [core](https://capibr.github.io/bibliotecas/core)    | A base comum: códigos de motivo, resultado, classe base.         |
+| [cpf](https://capibr.github.io/bibliotecas/cpf)      | A API completa do pacote de CPF, em TypeScript e PHP.            |
+| [Ferramentas](https://capibr.github.io/ferramentas/) | Validador e gerador de CPF que rodam no navegador.               |
+| [Spec](https://capibr.github.io/spec)                | Os casos de teste que toda linguagem precisa passar.             |
+| [Sobre](https://capibr.github.io/sobre)              | A mascote, o roteiro em fases, como contribuir, segurança.       |
+
+Para modelos de linguagem, o build também publica
+[`llms.txt`](https://capibr.github.io/llms.txt) e
+[`llms-full.txt`](https://capibr.github.io/llms-full.txt), além de uma cópia em Markdown de cada
+página.
+
+## Rodar localmente
+
+Node.js 22 ou mais recente (o CI usa a versão do `.nvmrc`).
+
+```sh
+npm ci
+npm run dev       # servidor de desenvolvimento em http://localhost:5173
+npm test          # teste rápido das ferramentas com o código das bibliotecas
+npm run build     # build completo em site/.vitepress/dist, com llms.txt
+npm run preview   # serve o build
+```
+
+O build falha se algum link interno estiver quebrado.
+
+## Estrutura
+
+| Caminho                      | O que é                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `site/`                      | As páginas em Markdown (VitePress).                                            |
+| `site/.vitepress/config.mts` | Configuração: menu, barra lateral, busca, Open Graph, sitemap, aliases.        |
+| `site/.vitepress/theme/`     | Tema: cores da marca, componentes das ferramentas e a lógica delas (`tools/`). |
+| `site/public/`               | Logo, favicons e a imagem de compartilhamento.                                 |
+| `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo).   |
+| `scripts/sync-libs.mjs`      | Copia o código das bibliotecas de um clone de `capibr/br` para `vendor/`.      |
+| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra CPFs conhecidos (`npm test`).     |
+| `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.      |
+
+## As bibliotecas em `vendor/`
+
+As ferramentas online rodam o próprio código-fonte dos pacotes, para mostrar exatamente o que
+eles devolvem. Como o CI deste repositório não enxerga o
+[capibr/br](https://github.com/capibr/br), o código usado fica copiado em `vendor/capibr/`
+(`core/src` e `cpf/src`) e o VitePress aponta `@capibr/core` e `@capibr/cpf` para essas cópias.
+
+**Não edite `vendor/` à mão.** Para atualizar depois de uma mudança no `br`:
+
+```sh
+CAPIBR_BR_PATH=../br npm run sync-libs
+npm test
+```
+
+O script também atualiza `vendor/capibr/README.md` com o commit de origem. Quando os pacotes
+saírem no npm, a ideia é trocar as cópias por dependências normais.
+
+## Publicação
+
+O workflow [`deploy.yml`](.github/workflows/deploy.yml) roda o teste e o build em todo pull
+request e, a cada push na `main`, publica o site no GitHub Pages
+(`actions/upload-pages-artifact` e `actions/deploy-pages`). Em Settings, Pages, a origem precisa
+estar como **GitHub Actions**.
+
+## Contribuir
+
+Correções de texto e páginas novas são bem-vindas. Os títulos de pull request seguem
+[Conventional Commits](https://www.conventionalcommits.org/pt-br/) e o merge é squash. Formatação
+com Prettier (4 espaços, aspas simples, 100 colunas), sem travessão longo no texto: use vírgula,
+dois-pontos ou parênteses.
+
+Vulnerabilidades: siga a [política de segurança](https://github.com/capibr/br/blob/main/SECURITY.md),
+nunca uma issue pública.
+
+## Licença
+
+[MIT](LICENSE)

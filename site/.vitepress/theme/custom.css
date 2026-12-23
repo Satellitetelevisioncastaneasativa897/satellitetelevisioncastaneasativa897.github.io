@@ -1,0 +1,201 @@
+/*
+ * Brand colors, taken from the logo (public/logo.svg): the green of Capi's leaf
+ * (#1F9D55, darker #167A41) for links and buttons, the browns of the fur and of
+ * the wordmark (#B0733F, #8E5630, #3A2216) for the hero, and the yellow of the
+ * check mark (#FFCD2E). The green link color is darkened in light mode to keep
+ * a 4.5:1 contrast on white.
+ */
+:root {
+    --capi-green-dark: #146c3a;
+    --capi-green: #167a41;
+    --capi-green-light: #1f9d55;
+    --capi-green-lighter: #3cc47a;
+    --capi-brown: #8e5630;
+    --capi-brown-light: #b0733f;
+    --capi-brown-dark: #3a2216;
+    --capi-yellow: #ffcd2e;
+    --capi-cream: #ffe8a3;
+
+    --vp-c-brand-1: var(--capi-green-dark);
+    --vp-c-brand-2: var(--capi-green);
+    --vp-c-brand-3: var(--capi-green-light);
+    --vp-c-brand-soft: rgba(31, 157, 85, 0.14);
+
+    --vp-home-hero-name-color: transparent;
+    --vp-home-hero-name-background: linear-gradient(
+        120deg,
+        var(--capi-brown) 35%,
+        var(--capi-green-light)
+    );
+    --vp-home-hero-image-background-image: linear-gradient(
+        -45deg,
+        rgba(255, 205, 46, 0.55) 50%,
+        rgba(31, 157, 85, 0.35) 50%
+    );
+    --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+    --vp-c-brand-1: var(--capi-green-lighter);
+    --vp-c-brand-2: var(--capi-green-light);
+    --vp-c-brand-3: var(--capi-green);
+    --vp-c-brand-soft: rgba(60, 196, 122, 0.16);
+
+    --vp-home-hero-name-background: linear-gradient(
+        120deg,
+        var(--capi-brown-light) 35%,
+        var(--capi-green-lighter)
+    );
+    --vp-home-hero-image-background-image: linear-gradient(
+        -45deg,
+        rgba(176, 115, 63, 0.45) 50%,
+        rgba(31, 157, 85, 0.4) 50%
+    );
+}
+
+/* Brand buttons: white text on green in both modes. */
+:root,
+.dark {
+    --vp-button-brand-text: #ffffff;
+    --vp-button-brand-hover-text: #ffffff;
+    --vp-button-brand-active-text: #ffffff;
+    --vp-button-brand-bg: var(--capi-green);
+    --vp-button-brand-hover-bg: var(--capi-green-dark);
+    --vp-button-brand-active-bg: var(--capi-green-dark);
+}
+
+/* Tools (/ferramentas) */
+.capi-tool {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 24px;
+    padding: 20px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    background: var(--vp-c-bg-soft);
+}
+.capi-field {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+.capi-tool input[type='text'],
+.capi-tool input[type='number'] {
+    padding: 10px 12px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font-family: var(--vp-font-family-mono);
+    font-size: 16px;
+}
+.capi-tool input[type='number'] {
+    width: 6em;
+    padding: 6px 10px;
+}
+.capi-tool input:focus-visible {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 1px;
+}
+.capi-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+.capi-hint {
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+    margin: 0;
+}
+.capi-inline,
+.capi-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+.capi-chip,
+.capi-copy {
+    padding: 2px 10px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 999px;
+    font-family: var(--vp-font-family-mono);
+    font-size: 13px;
+    color: var(--vp-c-text-2);
+}
+.capi-copy {
+    font-family: var(--vp-font-family-base);
+}
+.capi-chip:hover,
+.capi-copy:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+}
+.capi-button {
+    padding: 6px 14px;
+    border: 1px solid var(--vp-c-brand-1);
+    border-radius: 8px;
+    color: var(--vp-c-brand-1);
+    font-weight: 600;
+    font-size: 14px;
+}
+.capi-button:hover {
+    background: var(--vp-c-brand-soft);
+}
+.capi-button.is-brand {
+    border-color: var(--vp-button-brand-bg);
+    background: var(--vp-button-brand-bg);
+    color: var(--vp-button-brand-text);
+}
+.capi-button.is-brand:hover {
+    background: var(--vp-button-brand-hover-bg);
+}
+.capi-result {
+    padding: 14px 16px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+}
+.capi-result.is-valid {
+    border-color: var(--vp-c-green-2);
+    background: var(--vp-c-green-soft);
+}
+.capi-result.is-invalid {
+    border-color: var(--vp-c-red-2);
+    background: var(--vp-c-red-soft);
+}
+.capi-verdict {
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+.capi-reason-text {
+    font-weight: 400;
+    color: var(--vp-c-text-2);
+}
+.capi-result dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 0;
+}
+.capi-result dt {
+    font-family: var(--vp-font-family-mono);
+    color: var(--vp-c-text-2);
+}
+.capi-result dd {
+    margin: 0;
+    word-break: break-all;
+}
+.capi-list {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+}
+.capi-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.capi-list-item code {
+    font-size: 15px;
+}

@@ -1,0 +1,9 @@
+# Synced copies of capibr/br, kept byte for byte (scripts/sync-libs.mjs).
+vendor/
+
+# Written by npm.
+package-lock.json
+
+# Build output.
+site/.vitepress/dist/
+site/.vitepress/cache/

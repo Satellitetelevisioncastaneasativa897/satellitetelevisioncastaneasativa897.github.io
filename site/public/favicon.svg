@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Capibr">
+<title>Capibr</title>
+<rect width="512" height="512" rx="112" fill="#FFE8A3"/>
+<g transform="translate(256 252) scale(1.04) translate(-256 -249)"><g id="capi">
+  <ellipse cx="152" cy="146" rx="34" ry="28" transform="rotate(-35 152 146)" fill="#7A4826"/>
+  <ellipse cx="360" cy="146" rx="34" ry="28" transform="rotate(35 360 146)" fill="#7A4826"/>
+  <ellipse cx="152" cy="148" rx="16" ry="12" transform="rotate(-35 152 148)" fill="#4E2C17"/>
+  <ellipse cx="360" cy="148" rx="16" ry="12" transform="rotate(35 360 148)" fill="#4E2C17"/>
+  <path fill="#B0733F" d="M256 112C332 112 378 146 384 214L394 384C398 442 342 476 256 476C170 476 114 442 118 384L128 214C134 146 180 112 256 112Z"/>
+  <path fill="#8E5630" d="M256 286C318 286 366 300 376 338L393 392C398 444 342 476 256 476C170 476 114 444 119 392L136 338C146 300 194 286 256 286Z"/>
+  <ellipse cx="214" cy="326" rx="22" ry="13" transform="rotate(20 214 326)" fill="#3A2216"/>
+  <ellipse cx="298" cy="326" rx="22" ry="13" transform="rotate(-20 298 326)" fill="#3A2216"/>
+  <path fill="#2A170C" d="M156 222H200A22 22 0 0 1 156 222ZM312 222H356A22 22 0 0 1 312 222Z"/>
+  <path d="M152 220H204M308 220H360" stroke="#5A321A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M250 124C250 110 254 100 262 92" fill="none" stroke="#167A41" stroke-width="8" stroke-linecap="round"/>
+  <path fill="#1F9D55" d="M256 112C246 60 290 24 360 22C366 90 322 128 256 112Z"/>
+  <path d="M286 74L304 90L334 52" fill="none" stroke="#FFCD2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+</svg>

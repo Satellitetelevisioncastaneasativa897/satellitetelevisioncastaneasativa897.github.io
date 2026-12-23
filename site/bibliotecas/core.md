@@ -1,0 +1,211 @@
+---
+description: '@capibr/core e capibr/core: a base comum dos pacotes Capibr, com códigos de motivo, formato do resultado, classe base e aleatórios.'
+---
+
+# core <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+
+A base comum de todos os pacotes Capibr. Ela define os **códigos de motivo**, o **formato do
+resultado** de uma validação, a **classe base** que cada documento estende e os geradores de
+números aleatórios usados para criar dados de teste.
+
+Você só precisa instalar o `core` diretamente se for escrever um validador novo: os pacotes de
+documento (como o [cpf](/bibliotecas/cpf)) já o trazem como dependência, e o pacote JavaScript
+de cada documento reexporta o que você usa no dia a dia (`ReasonCode`, `ValidationException` e
+os tipos).
+
+| Linguagem               | Pacote                                                       | Requisito  | Código-fonte                                                                  |
+| ----------------------- | ------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/core`](https://www.npmjs.com/package/@capibr/core) | Node.js 22 | [packages/js/core](https://github.com/capibr/br/tree/main/packages/js/core)   |
+| PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)  | PHP 8.3    | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core) |
+
+Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada.
+
+## Instalação
+
+::: code-group
+
+```sh [npm]
+npm install @capibr/core
+```
+
+```sh [composer]
+composer require capibr/core
+```
+
+:::
+
+Sem dependências. O pacote JavaScript é só ESM.
+
+## Códigos de motivo
+
+Quando uma validação falha, `reason` diz por quê, com um código estável em `snake_case`. Os
+códigos são os mesmos nas duas linguagens e nunca são traduzidos: use-os como chave das suas
+mensagens. Quando mais de um motivo se aplica, vale o primeiro desta tabela.
+
+| Ordem | Código            | TypeScript                 | PHP                         | Quando acontece                                                      |
+| :---: | ----------------- | -------------------------- | --------------------------- | -------------------------------------------------------------------- |
+|   1   | `invalid_format`  | `ReasonCode.InvalidFormat` | `ReasonCode::InvalidFormat` | Caracteres ou formato errados, ou uma entrada que não é texto.       |
+|   2   | `wrong_length`    | `ReasonCode.WrongLength`   | `ReasonCode::WrongLength`   | O tipo de caractere está certo, a quantidade não.                    |
+|   3   | `bad_check_digit` | `ReasonCode.BadCheckDigit` | `ReasonCode::BadCheckDigit` | Formato e tamanho certos, mas os dígitos verificadores não conferem. |
+|   4   | `unknown_uf`      | `ReasonCode.UnknownUf`     | `ReasonCode::UnknownUf`     | O estado (UF) a que o documento se refere não existe.                |
+|   5   | `known_invalid`   | `ReasonCode.KnownInvalid`  | `ReasonCode::KnownInvalid`  | Sequência reservada que nunca é emitida, como `111.111.111-11`.      |
+|   6   | `denied`          | `ReasonCode.Denied`        | `ReasonCode::Denied`        | O valor está numa lista de bloqueio passada por quem chamou.         |
+
+A lista oficial, com a ordem, fica em
+[`spec/schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json) e é
+conferida pelos testes de paridade das duas linguagens.
+
+## O resultado (`ValidationResult`)
+
+::: code-group
+
+```ts [TypeScript]
+interface ValidationResult {
+    readonly valid: boolean;
+    readonly reason: ReasonCode | null; // null quando valid é true
+    readonly normalized: string; // o valor sem máscara, válido ou não
+    readonly meta: DocumentMeta | null; // só em valores válidos
+}
+```
+
+```php [PHP]
+final readonly class ValidationResult
+{
+    public bool $valid;
+    public ?ReasonCode $reason;    // null quando valid é true
+    public string $normalized;     // o valor sem máscara, válido ou não
+    public ?DocumentMeta $meta;    // só em valores válidos
+}
+```
+
+:::
+
+## Metadados (`DocumentMeta`)
+
+O que dá para saber pelo próprio número, sem consultar nenhum serviço. O formato é fixo: todos
+os campos existem sempre, e os que não fazem sentido para o documento ficam `null`. No
+TypeScript, monte um com `documentMeta({ uf: 'SP' })`, que preenche o resto com `null`.
+
+| Campo            | Tipo              | Usado por                                    |
+| ---------------- | ----------------- | -------------------------------------------- |
+| `uf`             | `string \| null`  | CPF (região fiscal, como `ES-RJ`) e IE       |
+| `type`           | `string \| null`  | CNS (`definitive` ou `provisional`)          |
+| `brand`          | `string \| null`  | Cartão (bandeira pelo BIN)                   |
+| `keyType`        | `string \| null`  | PIX (`cpf`, `cnpj`, `email`, `phone`, `evp`) |
+| `isMatriz`       | `boolean \| null` | CNPJ (matriz ou filial)                      |
+| `isAlphanumeric` | `boolean \| null` | CNPJ (formato com letras)                    |
+| `pattern`        | `string \| null`  | Placa (`mercosul` ou `old`)                  |
+
+## A classe base (`AbstractValidatableDocument`)
+
+Todo documento estende esta classe e implementa só a regra dele. A classe cuida do resto:
+
+| Método              | O que faz                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `validate()`        | Devolve o `ValidationResult` completo.                                                         |
+| `isValid()`         | Atalho para `validate().valid`.                                                                |
+| `validateOrFail()`  | Lança `ValidationException` com o motivo quando o valor é inválido.                            |
+| `allowList(values)` | Aceita esses valores à força, antes de qualquer regra (sem `meta`).                            |
+| `denyList(values)`  | Recusa esses valores com `denied`.                                                             |
+| `raw()`             | O valor como foi passado.                                                                      |
+| `strip()`           | O valor sem máscara.                                                                           |
+| `format()`          | O valor com a máscara do documento; se não couber na máscara, devolve sem máscara. Não valida. |
+
+As listas de permissão e bloqueio ignoram a máscara: `'529.982.247-25'` na lista bate com
+`'52998224725'` na entrada, e vice-versa.
+
+Para criar um documento novo, implemente `documentName()` e `doValidate()` e, se fizer sentido,
+`sanitize()`, `mask()` e `extractMeta()`:
+
+::: code-group
+
+```ts [TypeScript]
+import { AbstractValidatableDocument, ReasonCode } from '@capibr/core';
+
+class Placa extends AbstractValidatableDocument {
+    protected documentName(): string {
+        return 'placa';
+    }
+
+    protected doValidate(): ReasonCode | null {
+        return this.strip().length === 7 ? null : ReasonCode.WrongLength;
+    }
+}
+
+new Placa('ABC-1234').validate();
+// { valid: false, reason: 'wrong_length', normalized: '1234', meta: null }
+```
+
+```php [PHP]
+use Capibr\Core\Contracts\AbstractValidatableDocument;
+use Capibr\Core\Contracts\ReasonCode;
+
+final class Placa extends AbstractValidatableDocument
+{
+    protected function documentName(): string
+    {
+        return 'placa';
+    }
+
+    protected function doValidate(): ?ReasonCode
+    {
+        return strlen($this->strip()) === 7 ? null : ReasonCode::WrongLength;
+    }
+}
+
+(new Placa('ABC-1234'))->validate()->reason; // ReasonCode::WrongLength
+```
+
+:::
+
+O `normalized` acima é `'1234'` porque o `sanitize()` padrão mantém só os dígitos. Um documento
+com letras (placa, CNPJ alfanumérico) sobrescreve `sanitize()`.
+
+No TypeScript, uma entrada que não é texto (`null`, número, objeto), vinda de código JavaScript
+sem tipos, nunca lança erro: o resultado é `invalid_format`.
+
+## Exceção (`ValidationException`)
+
+Lançada por `validateOrFail()`. Carrega o documento, o motivo e o valor normalizado, para você
+decidir pelo código sem ler a mensagem.
+
+::: code-group
+
+```ts [TypeScript]
+import { ValidationException } from '@capibr/core';
+
+try {
+    doc.validateOrFail();
+} catch (e) {
+    if (e instanceof ValidationException) {
+        e.document; // 'cpf'
+        e.reason; // 'known_invalid'
+        e.normalized; // '11111111111'
+    }
+}
+```
+
+```php [PHP]
+use Capibr\Core\Exceptions\ValidationException;
+
+try {
+    $doc->validateOrFail();
+} catch (ValidationException $e) {
+    $e->document;   // 'cpf'
+    $e->reason;     // ReasonCode::KnownInvalid
+    $e->normalized; // '11111111111'
+}
+```
+
+:::
+
+## Aleatórios
+
+Usados pelos geradores de documentos de teste. Não servem para criptografia.
+
+| TypeScript                          | PHP                                           | O que faz                                                   |
+| ----------------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
+| `randomInt(min, max)`               | `Random::randomInt($min, $max)`               | Inteiro aleatório entre `min` e `max`, incluindo os dois.   |
+| `randomDigits(length, prefix = '')` | `Random::randomDigits($length, $prefix = '')` | Texto com `length` dígitos aleatórios, mantendo um prefixo. |
+
+No PHP a classe fica em `Capibr\Core\Support\Random`.

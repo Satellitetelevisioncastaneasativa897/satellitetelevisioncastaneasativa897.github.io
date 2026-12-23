@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Capibr">
+<title>Capibr</title>
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+  <rect width="512" height="512" fill="#fff"/>
+  <ellipse cx="214" cy="326" rx="17" ry="10" transform="rotate(20 214 326)"/>
+  <ellipse cx="298" cy="326" rx="17" ry="10" transform="rotate(-20 298 326)"/>
+  <path d="M256 344V390M220 404C236 414 248 412 256 398C264 412 276 414 292 404" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 222H200A22 22 0 0 1 156 222ZM312 222H356A22 22 0 0 1 312 222Z"/>
+  <path d="M152 220H204M308 220H360" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="152" cy="148" rx="14" ry="10" transform="rotate(-35 152 148)"/>
+  <ellipse cx="360" cy="148" rx="14" ry="10" transform="rotate(35 360 148)"/>
+  <path d="M256 112C246 60 290 24 360 22C366 90 322 128 256 112Z" fill="none" stroke="#000" stroke-width="16"/>
+  <path d="M286 74L304 90L334 52" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</mask>
+<mask id="leafcut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+  <rect width="512" height="512" fill="#fff"/>
+  <path d="M286 74L304 90L334 52" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</mask></defs>
+<g fill="currentColor" mask="url(#m)">
+  <ellipse cx="152" cy="146" rx="34" ry="28" transform="rotate(-35 152 146)"/>
+  <ellipse cx="360" cy="146" rx="34" ry="28" transform="rotate(35 360 146)"/>
+  <path d="M256 112C332 112 378 146 384 214L394 384C398 442 342 476 256 476C170 476 114 442 118 384L128 214C134 146 180 112 256 112Z"/>
+</g>
+<g fill="currentColor">
+  <path d="M256 112C246 60 290 24 360 22C366 90 322 128 256 112Z" mask="url(#leafcut)"/>
+</g>
+</svg>

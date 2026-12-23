@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# VitePress build output and cache
+site/.vitepress/dist/
+site/.vitepress/cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+*.code-workspace
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.cache/
+tmp/
+
+# vendor/capibr/ holds synced copies of the libraries and is committed on purpose.
